@@ -1,33 +1,35 @@
+[English](README.md) · [Русский](translations/ru/README.md) · [中文](translations/zh/README.md)
+
 # Old TG Bot
 
-Simple Telegram bot for collecting photos and files from participants.
+An archived Telegram bot for collecting participant photos and documents with simple administrator review and export tools.
 
-## What it does
+## Capabilities
 
-- asks a user to set their name with `/setname`
-- accepts photos and documents
-- saves files locally with a timestamped filename
-- lets an admin:
-  - view uploaded files with `/listfiles`
-  - export all uploads as a zip archive with `/export`
-  - clear uploads with `/clear`
+- Associates uploads with participant names
+- Accepts photos and documents
+- Stores timestamped files locally
+- Lists collected files for administrators
+- Exports all uploads as a ZIP archive
+- Supports controlled cleanup of stored files
 
 ## Stack
 
-- Python
-- `python-telegram-bot`
-- local filesystem storage
+`Python` · `python-telegram-bot` · local filesystem storage
 
-## Environment
+## Setup
 
-Create `.env` from `.env.example`.
+```bash
+pip install -r requirements.txt
+cp .env.example .env
+python bot.py
+```
 
-Required variables:
+Required environment variables:
 
 - `BOT_TOKEN`
-- `ADMIN_IDS` as comma-separated Telegram user ids
+- `ADMIN_IDS` — comma-separated Telegram user IDs
 
-## Notes
+## Archive status
 
-- `uploads/`, `exports/`, and `users.json` are intentionally excluded from git
-- this repo is a cleaned-up archive version of the original server bot
+This is a cleaned, publishable snapshot of an earlier production bot. Runtime uploads, exports, user data, and secrets are intentionally excluded from Git.
